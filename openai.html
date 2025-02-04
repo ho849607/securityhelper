@@ -1,519 +1,375 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ShareHost - Neighbor Car Sharing</title>
-    <meta
-      name="description"
-      content="Discover convenient neighbor car sharing options in your area with ShareHost. Share more than just a ride!"
-    />
-    <link rel="icon" href="images/fevicon.png" type="image/gif" />
+    <meta charset="UTF-8" />
+    <title>SHAREHOST</title>
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
     />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/custom.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+      .navbar {
+        background-color: #ff385c;
+      }
+      .navbar-brand {
+        color: #fff !important;
+        background-color: #ffa500;
+        padding: 10px 15px;
+        border-radius: 5px;
+      }
+      .nav-link {
+        color: #fff !important;
+        cursor: pointer;
+      }
+      .hero-section {
+        padding: 50px 0;
+        background: #ffa500;
+        color: white;
+        text-align: center;
+      }
+      .listings,
+      .recommendations,
+      .popular {
+        padding: 30px 0;
+      }
+      .recommendation-card,
+      .popular-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .recommendation-card img,
+      .popular-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      .detail-header {
+        padding: 30px 0;
+      }
+      .gallery img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      .owner-info {
+        margin-top: 20px;
+      }
+      .review,
+      .suggestion {
+        margin-bottom: 20px;
+      }
+      .suggestion-form,
+      .review-form {
+        margin-top: 20px;
+      }
+      .bg-dark {
+        background-color: #333 !important;
+      }
+      .text-white {
+        color: #fff !important;
+      }
+    </style>
   </head>
-
-  <body class="main-layout">
-    <!-- loader -->
-    <div class="loader_bg">
-      <div class="loader">
-        <img src="images/loading.gif" alt="Loading..." />
+  <body>
+    <!-- Header/Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <a class="navbar-brand" href="#">SHAREHOST</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ml-auto" id="nav-items">
+          <!-- 로그인 전 상태 -->
+          <li class="nav-item">
+            <a class="nav-link" id="login-link" data-toggle="modal" data-target="#loginModal">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#signup">Sign Up</a>
+          </li>
+          <!-- 등록하기 버튼 (로그인 후에만 보이도록 할 수 있음) -->
+          <li class="nav-item">
+            <a class="nav-link" id="register-link" data-toggle="modal" data-target="#registerModal">등록하기</a>
+          </li>
+        </ul>
       </div>
-    </div>
-    <!-- end loader -->
+    </nav>
 
-    <!-- header -->
-    <header>
-      <div class="header">
-        <div class="container">
-          <div class="row">
-            <div class="col logo_section">
-              <div class="full">
-                <div class="center-desk">
-                  <div class="logo">
-                    <a href="#" onclick="navigate('home')">
-                      <img src="images/logo.png" alt="ShareHost Logo" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col">
-              <nav class="navigation navbar navbar-expand-md navbar-dark">
-                <button
-                  class="navbar-toggler"
-                  type="button"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#navbarsExample04"
-                  aria-controls="navbarsExample04"
-                  aria-expanded="false"
-                  aria-label="Toggle navigation"
-                >
-                  <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarsExample04">
-                  <ul class="navbar-nav mr-auto">
-                    <li class="nav-item">
-                      <a class="nav-link" href="#" onclick="navigate('home')"
-                        >Home</a
-                      >
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="#" onclick="navigate('about')"
-                        >About</a
-                      >
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="#" onclick="navigate('contact')"
-                        >Contact Us</a
-                      >
-                    </li>
-                  </ul>
-                  <div class="sign_btn">
-                    <a href="#" onclick="navigate('signin')">Sign in</a>
-                  </div>
-                </div>
-              </nav>
-            </div>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <h1>Find Your Perfect Car or Stay</h1>
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-3">
+            <input type="text" class="form-control" placeholder="Location" />
+          </div>
+          <div class="col-md-2">
+            <input type="date" class="form-control" placeholder="Check-in" />
+          </div>
+          <div class="col-md-2">
+            <input type="date" class="form-control" placeholder="Check-out" />
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-primary w-100">Search</button>
           </div>
         </div>
       </div>
-    </header>
-    <!-- end header -->
+    </section>
 
-    <!-- banner -->
-    <section class="banner_main">
-      <div class="container">
-        <div class="row d_flex">
-          <div class="col-md-12">
-            <div class="text-bg" id="banner-content">
-              <h1>Find the Perfect Car in Your Neighborhood</h1>
-              <strong
-                >We believe that we can live a better life with our
-                neighbors.</strong
-              >
-              <span>Landing Page 2024</span>
-              <a href="#" onclick="navigate('about')">Read More</a>
+    <!-- Recommendations Section -->
+    <section class="recommendations container">
+      <h2>Recommended Cars & Stays</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="recommendation-card">
+            <img
+              src="https://search.pstatic.net/common?quality=75&direct=true&src=https%3A%2F%2Fimgauto-phinf.pstatic.net%2F20220308_156%2Fauto_1646701933251LdNKO_PNG%2F20220308101207_6gRi9G93.png"
+              alt="Recommendation 1"
+            />
+            <div class="p-3">
+              <h5>Luxury Car by John Doe</h5>
+              <p>$80/day - Los Angeles, CA</p>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- end banner -->
 
-    <!-- main content -->
-    <div id="main-content">
-      <!-- car -->
-      <div class="car">
-        <div class="container">
-          <div class="row">
-            <div class="col-md-12">
-              <div class="titlepage">
-                <h2>VARIETY OF CARS</h2>
-                <span>List of vehicles that can be shared by neighbors</span>
-              </div>
-            </div>
-          </div>
-          <div class="row" id="car-list">
-            <div class="col-md-4 padding_leri">
-              <figure>
-                <img
-                  src="path_to_your_image_1.png"
-                  alt="Car 1"
-                  class="img-fluid"
-                />
-              </figure>
-            </div>
-            <div class="col-md-4 padding_leri">
-              <figure>
-                <img
-                  src="path_to_your_image_2.png"
-                  alt="Car 2"
-                  class="img-fluid"
-                />
-              </figure>
-            </div>
-            <div class="col-md-4 padding_leri">
-              <figure>
-                <img
-                  src="path_to_your_image_3.png"
-                  alt="Car 3"
-                  class="img-fluid"
-                />
-              </figure>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-12">
-              <div class="add_car">
-                <h3>Add your car</h3>
-                <input type="text" id="new-car-make" placeholder="Car Make" />
-                <input type="text" id="new-car-model" placeholder="Car Model" />
-                <button onclick="addCar()">Add Car</button>
-              </div>
+    <!-- Popular Cars & Stays -->
+    <section class="popular container">
+      <h2>Popular Cars & Stays</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="popular-card">
+            <img
+              src="https://search.pstatic.net/common?quality=75&direct=true&src=https%3A%2F%2Fimgauto-phinf.pstatic.net%2F20230426_267%2Fauto_1682476005309Exs6I_PNG%2F20230426112634_ReDq0lE1.png"
+              alt="Popular 1"
+            />
+            <div class="p-3">
+              <h5>Modern Apartment by Jane Smith</h5>
+              <p>$150/night - New York, NY</p>
             </div>
           </div>
         </div>
       </div>
-      <!-- end car -->
-    </div>
+    </section>
 
-    <!-- bestCar -->
-    <div id="contact" class="bestCar">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-            <div class="titlepage">
-              <h2>Join the best neighbors around me.</h2>
-            </div>
-            <form class="main_form">
-              <div class="row">
-                <div class="col-md-12">
-                  <select>
-                    <option value="0">Choose car Make</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                  </select>
-                </div>
-                <div class="col-md-12">
-                  <select>
-                    <option value="0">Choose Car Type</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                  </select>
-                </div>
-                <div class="col-md-12">
-                  <input
-                    class="contactus"
-                    placeholder="Search"
-                    type="Search"
-                    name="Search"
-                  />
-                </div>
-                <div class="col-md-12">
-                  <select>
-                    <option value="0">Price of Rent</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                  </select>
-                </div>
-                <div class="col-sm-12">
-                  <button class="find_btn">Find Now</button>
-                </div>
-              </div>
-            </form>
+    <!-- Car Detail Section -->
+    <section id="detail" class="container">
+      <div class="detail-header">
+        <h1>Luxury Car by John Doe</h1>
+        <div class="gallery row">
+          <div class="col-md-6">
+            <img
+              src="https://search.pstatic.net/common?quality=75&direct=true&src=https%3A%2F%2Fimgauto-phinf.pstatic.net%2F20220308_156%2Fauto_1646701933251LdNKO_PNG%2F20220308101207_6gRi9G93.png"
+              alt="Car Image"
+            />
+          </div>
+          <div class="col-md-6">
+            <img
+              src="https://search.pstatic.net/common?quality=75&direct=true&src=https%3A%2F%2Fimgauto-phinf.pstatic.net%2F20230426_267%2Fauto_1682476005309Exs6I_PNG%2F20230426112634_ReDq0lE1.png"
+              alt="Car Image"
+            />
           </div>
         </div>
       </div>
-    </div>
-    <!-- end bestCar -->
+      <h3>Car Details</h3>
+      <p>
+        This luxury car offers comfortable seats, a powerful engine, and modern
+        technology. Perfect for long drives.
+      </p>
+      <h4>Price: $80/day</h4>
 
-    <!-- footer -->
-    <footer>
-      <div class="footer">
-        <div class="container">
-          <div class="row">
-            <div class="col-md-12">
-              <div class="cont_call">
-                <h3>
-                  <strong class="multi color_chang">Call Now</strong><br />(+82)
-                </h3>
-              </div>
-              <div class="cont">
-                <h3>
-                  <strong class="multi">Free Multipurpose</strong> Responsive
-                  Landing Page 2019
-                </h3>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="copyright">
-          <div class="container">
-            <div class="row">
-              <div class="col-md-12">
-                <p>
-                  © 2019 All Rights Reserved. Design by
-                  <a href="https://html.design/">Free Html Templates</a>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <form class="owner-info">
+        <h5>Contact Owner</h5>
+        <input type="text" class="form-control mb-2" placeholder="Your Name" />
+        <input
+          type="email"
+          class="form-control mb-2"
+          placeholder="Your Email"
+        />
+        <textarea
+          class="form-control mb-2"
+          placeholder="Message to Owner"
+        ></textarea>
+        <button class="btn btn-primary" type="button">Send</button>
+      </form>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="container mt-4">
+      <h3>Reviews</h3>
+      <div class="review">
+        <h5>John Smith <span class="text-muted">(5 stars)</span></h5>
+        <p>Great experience! The car was in perfect condition.</p>
       </div>
+      <form class="review-form">
+        <h3>Leave a Review</h3>
+        <input type="text" class="form-control mb-2" placeholder="Your Name" />
+        <textarea
+          class="form-control mb-2"
+          placeholder="Your Review"
+        ></textarea>
+        <select class="form-control mb-2">
+          <option value="5">5 Stars</option>
+          <option value="4">4 Stars</option>
+          <option value="3">3 Stars</option>
+          <option value="2">2 Stars</option>
+          <option value="1">1 Star</option>
+        </select>
+        <button class="btn btn-primary" type="button">Submit Review</button>
+      </form>
+    </section>
+
+    <!-- Suggestions Section -->
+    <section class="container mt-4">
+      <h3>Customer Suggestions</h3>
+      <form class="suggestion-form">
+        <input type="text" class="form-control mb-2" placeholder="Your Name" />
+        <textarea
+          class="form-control mb-2"
+          placeholder="Your Suggestion"
+        ></textarea>
+        <button class="btn btn-secondary" type="button">Submit Suggestion</button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-3">
+      <p>&copy; 2024 SHAREHOST. All rights reserved.</p>
+      <p>
+        Template by
+        <a href="https://html.design/" style="color: #ffa500"
+          >Free css Templates2019</a
+        >
+      </p>
     </footer>
-    <!-- end footer -->
 
-    <!-- Javascript files-->
-    <script src="js/jquery.min.js"></script>
-    <script src="js/popper.min.js"></script>
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/jquery-3.0.0.min.js"></script>
-    <script src="js/plugin.js"></script>
-    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
-    <script src="js/custom.js"></script>
-    <script src="https:cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.js"></script>
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <form id="loginForm" class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="loginModalLabel">Login</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="loginUsername">Username</label>
+              <input type="text" class="form-control" id="loginUsername" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" class="form-control" id="loginPassword" required />
+            </div>
+            <div id="loginError" class="text-danger" style="display: none;">Invalid credentials. Please try again.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Register (차량/주거 등록) Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1" role="dialog" aria-labelledby="registerModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <form id="registerForm" class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="registerModalLabel">차량/주거 등록</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <!-- 등록 유형 선택 -->
+            <div class="form-group">
+              <label for="listingType">유형</label>
+              <select class="form-control" id="listingType" required>
+                <option value="">선택하세요</option>
+                <option value="car">차량</option>
+                <option value="stay">주거</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="listingTitle">제목</label>
+              <input type="text" class="form-control" id="listingTitle" required />
+            </div>
+            <div class="form-group">
+              <label for="listingDescription">설명</label>
+              <textarea class="form-control" id="listingDescription" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="listingPrice">가격</label>
+              <input type="number" class="form-control" id="listingPrice" required />
+            </div>
+            <div class="form-group">
+              <label for="listingLocation">위치</label>
+              <input type="text" class="form-control" id="listingLocation" required />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">등록하기</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-      function addCar() {
-        const make = document.getElementById("new-car-make").value;
-        const model = document.getElementById("new-car-model").value;
-        if (make && model) {
-          const carList = document.getElementById("car-list");
-          const newCarDiv = document.createElement("div");
-          newCarDiv.className = "col-md-4 padding_leri";
-          newCarDiv.innerHTML = `<div class="car_box"><figure><img src="path_to_your_image_1.png" alt="New Car" class="img-fluid" /></figure><h3>${make} ${model}</h3></div>`;
-          carList.appendChild(newCarDiv);
-          document.getElementById("new-car-make").value = "";
-          document.getElementById("new-car-model").value = "";
+      // 로그인 예제 (demo 계정: demo / demo123)
+      document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const username = document.getElementById('loginUsername').value;
+        const password = document.getElementById('loginPassword').value;
+        // 실제로는 백엔드 API와 연동하여 인증합니다.
+        if(username === 'demo' && password === 'demo123'){
+          // 로그인 성공 처리 (예: 사용자 정보를 세션에 저장하거나 네비게이션 업데이트)
+          $('#loginModal').modal('hide');
+          // 네비게이션에 사용자 이름 표시
+          const navItems = document.getElementById('nav-items');
+          navItems.innerHTML = `
+            <li class="nav-item"><span class="nav-link">Welcome, ${username}</span></li>
+            <li class="nav-item">
+              <a class="nav-link" id="register-link" data-toggle="modal" data-target="#registerModal">등록하기</a>
+            </li>
+          `;
+          alert('로그인에 성공했습니다!');
         } else {
-          alert("Please enter both make and model");
+          document.getElementById('loginError').style.display = 'block';
         }
-      }
+      });
 
-      // Function to dynamically change content based on navigation
-      function navigate(page) {
-        let contentHtml = "";
-        let bannerContent = document.getElementById("banner-content");
-
-        switch (page) {
-          case "home":
-            contentHtml = `
-                        <div class="car">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="titlepage">
-                                            <h2>VARIETY OF CARS</h2>
-                                            <span>List of vehicles that can be shared by neighbors</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row" id="car-list">
-                                    <div class="col-md-4 padding_leri">
-                                        <figure><img src="path_to_your_image_1.png" alt="Car 1" class="img-fluid" /></figure>
-                                    </div>
-                                    <div class="col-md-4 padding_leri">
-                                        <figure><img src="path_to_your_image_2.png" alt="Car 2" class="img-fluid" /></figure>
-                                    </div>
-                                    <div class="col-md-4 padding_leri">
-                                        <figure><img src="path_to_your_image_3.png" alt="Car 3" class="img-fluid" /></figure>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="add_car">
-                                            <h3>Add your car</h3>
-                                            <input type="text" id="new-car-make" placeholder="Car Make" />
-                                            <input type="text" id="new-car-model" placeholder="Car Model" />
-                                            <button onclick="addCar()">Add Car</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-            bannerContent.innerHTML = `
-                        <h1>Find the Perfect Car in Your Neighborhood</h1>
-                        <strong>We believe that we can live a better life with our neighbors.</strong>
-                        <span>Landing Page 2024</span>
-                        <a href="#" onclick="navigate('about')">Read More</a>
-                    `;
-            window.history.pushState({}, "Home", "/home");
-            break;
-
-          case "about":
-            contentHtml = `
-                        <div class="choose">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="titlepage">
-                                            <h2>Why Choose Us</h2>
-                                            <span><br />Looking at its layout. The point of using</span>
-                                            <span><br />Find the Perfect Car in Your Neighborhood</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="choose_box">
-                                            <span>01</span>
-                                            <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>
-                                        </div>
-                                        <div class="choose_box">
-                                            <span>02</span>
-                                            <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>
-                                        </div>
-                                        <div class="choose_box">
-                                            <span>03</span>
-                                            <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-            bannerContent.innerHTML = `
-                        <h1>About Us</h1>
-                        <strong>Learn more about our mission and values.</strong>
-                        <span>Our Story</span>
-                        <a href="#" onclick="navigate('contact')">Contact Us</a>
-                    `;
-            window.history.pushState({}, "About", "/about");
-            break;
-
-          case "contact":
-            contentHtml = `
-                        <div class="contact-info">
-                            <h1>Contact Us</h1>
-                            <p>Get in touch with us for more information. We are here to help you.</p>
-                            <p><strong>Email:</strong> info@neighborhoodshare.com</p>
-                            <p><strong>Phone:</strong> 02-1234-5678</p>
-                            <p><strong>Address:</strong> 123 Teheran-ro, Gangnam-gu, Seoul</p>
-                        </div>
-                        <div class="contact-form">
-                            <h2>Send Us a Message</h2>
-                            <form action="#" method="post">
-                                <label for="name">Name:</label>
-                                <input
-                                    type="text"
-                                    class="form-control form-control-lg"
-                                    id="name"
-                                    name="name"
-                                    placeholder="Enter your full name"
-                                    required
-                                />
-                                <label for="email">Email:</label>
-                                <input
-                                    type="email"
-                                    class="form-control form-control-lg"
-                                    id="email"
-                                    name="email"
-                                    placeholder="Enter your email address"
-                                    required
-                                    oninvalid="this.setCustomValidity('Please enter a valid email address')"
-                                    oninput="this.setCustomValidity('')"
-                                />
-                                <label for="subject">Subject:</label>
-                                <input
-                                    type="text"
-                                    class="form-control form-control-lg"
-                                    id="subject"
-                                    name="subject"
-                                    placeholder="Enter the subject"
-                                    required
-                                />
-                                <label for="message">Message:</label>
-                                <textarea
-                                    id="message"
-                                    name="message"
-                                    class="form-control form-control-lg"
-                                    rows="5"
-                                    placeholder="Enter your message"
-                                    required
-                                ></textarea>
-                                <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">
-                                    Send
-                                </button>
-                            </form>
-                        </div>
-                    `;
-            bannerContent.innerHTML = `
-                        <h1>Contact Us</h1>
-                        <strong>Get in touch with us for more information.</strong>
-                        <span>We are here to help you.</span>
-                        <a href="#" onclick="navigate('home')">Back to Home</a>
-                    `;
-            window.history.pushState({}, "Contact", "/contact");
-            break;
-
-          case "signin":
-            contentHtml = `
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-md-6">
-                                    <h2>Sign In</h2>
-                                    <form>
-                                        <div class="mb-3">
-                                            <label for="name" class="form-label">Name:</label>
-                                            <input
-                                                type="text"
-                                                class="form-control form-control-lg"
-                                                id="name"
-                                                name="name"
-                                                placeholder="Enter your full name"
-                                                required
-                                            />
-                                        </div>
-                                        <div class="mb-3">
-                                            <label for="email" class="form-label">Email address:</label>
-                                            <input
-                                                type="email"
-                                                class="form-control form-control-lg"
-                                                id="email"
-                                                name="email"
-                                                placeholder="Enter your email address"
-                                                required
-                                                oninvalid="this.setCustomValidity('Please enter a valid email address')"
-                                                oninput="this.setCustomValidity('')"
-                                            />
-                                        </div>
-                                        <div class="mb-3">
-                                            <label for="password" class="form-label">Password:</label>
-                                            <input
-                                                type="password"
-                                                class="form-control form-control-lg"
-                                                id="password"
-                                                placeholder="Password"
-                                                required
-                                            />
-                                        </div>
-                                        <button type="submit" class="btn btn-primary btn-lg w-100">
-                                            Sign In
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-            bannerContent.innerHTML = `
-                        <h1>Sign In</h1>
-                        <strong>Access your account.</strong>
-                        <span>Sign in to continue.</span>
-                        <a href="#" onclick="navigate('home')">Back to Home</a>
-                    `;
-            window.history.pushState({}, "Sign In", "/signin");
-            break;
-
-          default:
-            navigate("home");
-            break;
-        }
-
-        // Update the main content
-        document.getElementById("main-content").innerHTML = contentHtml;
-      }
-
-      // Handle back/forward navigation
-      window.onpopstate = function (event) {
-        let path = window.location.pathname.slice(1);
-        navigate(path || "home");
-      };
-
-      // Initial load
-      window.onload = function () {
-        let path = window.location.pathname.slice(1);
-        navigate(path || "home");
-      };
+      // 차량/주거 등록 예제
+      document.getElementById('registerForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        // 폼 데이터 수집
+        const type = document.getElementById('listingType').value;
+        const title = document.getElementById('listingTitle').value;
+        const description = document.getElementById('listingDescription').value;
+        const price = document.getElementById('listingPrice').value;
+        const location = document.getElementById('listingLocation').value;
+        
+        // 예시: 로컬 스토리지에 저장 (실제 서비스에서는 서버에 전송)
+        const listing = { type, title, description, price, location, createdAt: new Date() };
+        let listings = JSON.parse(localStorage.getItem('listings')) || [];
+        listings.push(listing);
+        localStorage.setItem('listings', JSON.stringify(listings));
+        
+        $('#registerModal').modal('hide');
+        alert('등록이 완료되었습니다!');
+        // 추가로, 등록된 목록을 동적으로 페이지에 반영할 수 있습니다.
+        console.log('현재 등록된 목록:', listings);
+      });
     </script>
   </body>
 </html>
+
