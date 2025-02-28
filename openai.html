@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <title>StudyHelper - AI 기반 학습/아이디어 커뮤니티</title>
   <style>
-    /* 기본 레이아웃/디자인 스타일 */
+    /* 기본 레이아웃 및 디자인 스타일 */
     body {
       margin: 0;
       font-family: sans-serif;
@@ -26,12 +26,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
       text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
     }
     .hero h2 {
       font-size: 2.2rem;
       margin: 0;
+      /* 제목 색상을 검정으로 변경 */
+      color: #000;
     }
     .container {
       padding: 24px;
@@ -52,6 +53,7 @@
       text-decoration: none;
       border-radius: 4px;
       margin-top: 8px;
+      transition: background-color 0.3s ease;
     }
     .btn:hover {
       background-color: #1565c0;
@@ -77,47 +79,46 @@
     <h1>StudyHelper - AI 기반 학습/아이디어 커뮤니티</h1>
   </header>
 
-  <!-- 히어로/배너 섹션 -->
+  <!-- 히어로 섹션 -->
   <section class="hero">
     <h2>맞춤형 학습 & 아이디어 공유의 시작</h2>
   </section>
 
-  <!-- 본문 컨텐츠 -->
+  <!-- 본문 컨텐츠 영역 -->
   <div class="container">
     <h3>함께 만드는 혁신적인 학습 공간</h3>
     <p>
-      <strong>StudyHelper</strong>는 AI 기반 질문 추천 및 자동답변, 학습 자료 요약/분석,
-      커뮤니티 기능을 제공함으로써, 효율적인 학습과 풍부한 아이디어를 나눌 수 있는 
-      통합 플랫폼입니다.
+      <strong>StudyHelper</strong>는 AI 기반 질문 추천 및 자동답변, 학습 자료 요약/분석, 
+      커뮤니티 기능을 제공하여 효율적인 학습과 풍부한 아이디어를 나눌 수 있는 통합 플랫폼입니다.
     </p>
 
     <div class="highlight">
       <h4>학습 자료 분석 & 맞춤형 플래너까지!</h4>
       <p>
-        문서를 업로드하면 핵심 내용을 자동으로 요약해주고, 
-        개인 학습 데이터를 분석해 맞춤형 학습 플래너를 제안합니다.
-        구글 간편 인증을 통해 진행 상황과 데이터를 연동할 수 있어, 
-        언제 어디서든 한눈에 학습 상태를 확인할 수 있습니다.
+        문서를 업로드하면 핵심 내용을 자동으로 요약하고, 개인 학습 데이터를 분석해 
+        맞춤형 학습 플래너를 제안합니다. 구글 간편 인증을 통해 진행 상황과 데이터를 연동할 수 있어,
+        언제 어디서든 학습 상태를 한눈에 확인할 수 있습니다.
       </p>
     </div>
 
+    <!-- 사용법 안내 영역 -->
     <h3>StudyHelper 사용법 안내</h3>
     <div class="highlight">
       <p>
-        <strong>GPT 채팅:</strong> 파일 업로드를 통해 문서를 분석하고, AI와 실시간 채팅을 진행할 수 있습니다. 
-        파일을 업로드하면 자동으로 문서 내용이 분석되며, 채팅 입력란을 통해 질문을 작성하면 AI가 답변을 제공합니다.
+        <strong>GPT 채팅:</strong> 파일 업로드를 통해 문서를 분석하고 AI와 실시간 채팅을 진행할 수 있습니다. 
+        파일을 업로드하면 문서 내용이 자동 분석되며, 채팅 입력란을 통해 질문을 작성하면 AI가 답변합니다.
       </p>
       <p>
-        <strong>커뮤니티:</strong> 게시글을 작성하고, 문서를 공유하며, 댓글을 통해 의견을 나눌 수 있습니다. 
+        <strong>커뮤니티:</strong> 게시글 작성 및 파일 공유, 댓글 기능을 통해 의견을 나눌 수 있습니다.  
         게시글 작성 시 제목, 내용, 파일 첨부가 가능하며, 댓글은 임의의 사용자명(예: 유저_숫자)으로 등록됩니다.
       </p>
       <p>
-        <strong>주의사항:</strong> 업로드하는 자료는 저작권 보호 대상일 수 있으므로 사용에 주의해 주세요. 
-        또한, AI의 답변은 참고용으로 제공되며 오류가 발생할 수 있으므로 중요한 정보는 반드시 추가 확인하시기 바랍니다.
+        <strong>주의사항:</strong> 업로드하는 자료는 저작권 보호 대상일 수 있으므로 사용에 주의해 주세요.  
+        또한, AI의 답변은 참고용으로 제공되며 오류가 발생할 수 있으니 중요한 정보는 반드시 추가 확인하시기 바랍니다.
       </p>
     </div>
 
-    <!-- Start StudyHelper 버튼 영역 -->
+    <!-- 시작 버튼 영역 -->
     <div class="app-container">
       <p>아래 버튼을 클릭하여 <strong>StudyHelper</strong>의 핵심 기능을 직접 체험해 보세요!</p>
       <a href="https://chatbot-3vyflfufldvf7d882bmvgm.streamlit.app" class="btn">Start StudyHelper</a>
@@ -126,7 +127,7 @@
 
   <!-- 하단 푸터 영역 -->
   <footer>
-    <p>© 2023 StudyHelper. All rights reserved.</p>
+    <p>© 2024 StudyHelper. All rights reserved.</p>
   </footer>
 </body>
 </html>
