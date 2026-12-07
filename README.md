@@ -1,10 +1,14 @@
 # SecurityHelper
 
-**Local-first AI security assistant for browsers and personal systems.**
+**Your personal AI security engineer — designed for installation on your personal computer.**
 
 SecurityHelper is an experimental defensive security project designed to make security findings understandable and actionable while keeping users in control. Its approach combines deterministic security checks, evidence-based vulnerability review and optional local language models.
 
-> **Development preview — not a production security product.** This repository currently contains public project documentation. The implementation is undergoing release review; source code and installable packages have not yet been published.
+> **Development preview — not a production security product.** This repository contains project documentation, a review Skill and a limited research source preview. The full implementation and installable packages are still undergoing release review.
+
+## Public source preview
+
+See [research/preview](research/preview/) for four offline input-handling helpers extracted from the Qwen research notebook, with ten new passing unit tests. The preview is not the full scanner or a production security boundary. The [review Skill](skills/security-review/) is also available.
 
 ## Project capabilities
 
