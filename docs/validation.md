@@ -1,13 +1,19 @@
 # Development validation
 
-**Status date:** December 6, 2026  
+**Status date:** December 7, 2026  
 **Release decision:** NO-GO for production/public software distribution.
 
-The following summarizes developer-reported testing of local working copies. This public documentation repository does not yet contain the corresponding implementation or reproducible test suite.
+The following summarizes developer-reported testing of local working copies. The public repository contains a limited research preview, not the corresponding full implementation or 102-test suite.
 
 | Check | Reported status |
 | --- | --- |
-| Automated regression tests (Codex working copy) | 84/84 passed |
+| Private audit working tree — Python tests (Dec 7) | 102/102 passed (developer-reported) |
+| Colab v2 self-check (Dec 7) | PASS (developer-reported; not fresh GPU inference) |
+| MCP Inspector status query (Dec 7) | PASS (developer-reported; not remote ChatGPT connectivity) |
+| C investigator ASan/UBSan (Dec 7) | PASS (developer-reported); LeakSanitizer unsupported in tested macOS environment |
+| Pre-fix snapshot Codex Security review | Limited scope; no reportable attack paths; not proof of no vulnerabilities |
+| Independent post-fix re-scan | NOT_VERIFIED |
+| Automated regression tests (Codex working copy, Dec 6) | 84/84 passed |
 | Automated regression tests (Antigravity working copy) | 84/84 passed |
 | Updated review explanation UI | Implemented |
 | Cross-origin form alone classified as informational on NAVER | Observed in Chrome |
@@ -30,3 +36,19 @@ Automated tests are not evidence of perfect security or detection accuracy. No r
 3. Evaluate independent benign and risky test cases and report limitations.
 4. Complete security, privacy, dependency and licensing reviews.
 5. Review the exact files intended for publication for credentials, personal data and distribution rights.
+
+## December 7 audit update
+
+The developer reports security hardening of advisory evidence validation, input validation, native messaging, archive handling, browser policy, model revision selection and output retention. These changes remain in a private working tree; this update does not publish their implementation or private audit artifacts.
+
+Remaining gates include reproducible dependency and wheel hash locking, full package-version semantics, training-data and distribution rights, fresh GPU tests, remote MCP authentication and user isolation, cost controls, and real browser/operating-environment validation. The research-only fallback model remains excluded from product/publication candidates pending rights review.
+
+| Release target | Decision |
+| --- | --- |
+| Full Core source publication | NO-GO |
+| Public Codex plugin | NO-GO |
+| Public ChatGPT plugin | NO-GO |
+| Personal product | NO-GO |
+| Pro service | NO-GO |
+
+Existing public research helpers are a separate preview and do not inherit the private audit's test results or fixes. The private ChatGPT v0.3.0 review plugin remains NOT_CONNECTED to a live scanner or patch executor.
