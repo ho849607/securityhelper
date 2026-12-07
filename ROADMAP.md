@@ -2,10 +2,12 @@
 
 ## Phase 1 — Personal prototype release readiness
 
+December 7, 2026: the private audit working tree reportedly passed 102/102 Python tests after hardening. Release remains NO-GO; prioritize independent post-fix review and dependency hash locking before adding features.
+
 - Complete real-environment validation of browser, native messaging and local inference.
 - Confirm desktop notifications and safe fallback behavior.
 - Measure false positives, false negatives, response time and resource use on independent evaluation data.
-- Complete independent security and licensing reviews.
+- Complete independent post-fix security and licensing reviews, including dependency locks, distribution rights and remaining runtime tests.
 - Prepare reviewed installation and removal instructions.
 
 ## Phase 2 — Model research
@@ -20,7 +22,7 @@ No specialized Gemma training or model release is claimed at this stage.
 
 ## Phase 3 — Optional integrations
 
-- Explore a read-only local MCP interface for authorized ChatGPT and Codex workflows.
+- Verify the reported personal-computer stdio MCP prototype, then separately validate remote authentication, user isolation, scope approval and cost limits before connecting live ChatGPT/Codex workflows.
 - Consider authorized external security review integrations, including Daybreak where access and terms permit.
 - Require explicit consent for external data transfers and any separately billed services.
 - Keep local operation independent of cloud services.
