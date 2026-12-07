@@ -41,7 +41,9 @@ The prototype uses Python, JavaScript and experimental native C components. Loca
 
 ## Development status
 
-As reported by the development team on December 6, 2026, both local development copies passed 84 of 84 automated tests. A real Chrome check of NAVER demonstrated informational classification of a cross-origin form alone, and local Qwen inference was exercised separately. These are developer-reported results, not an independent audit or a measurement of real-world detection accuracy.
+As of December 7, 2026, the developer reports 102/102 Python tests passing on a private audit working tree following security hardening. A Colab v2 self-check and MCP Inspector status query also reportedly passed. The earlier December 6 baseline was 84/84 tests in each development copy.
+
+The 102-test result applies to the private audit working tree, not the public research preview. A limited Codex Security review of the pre-fix snapshot reported no reportable attack paths; this is not a clean security certification. Independent post-fix review, dependency and distribution-rights checks, and real-environment validation are pending. **Full Core publication and all public product/plugin releases remain NO-GO.** The private ChatGPT review plugin is v0.3.0; live scanning and patch execution are not connected.
 
 See [validation status](docs/validation.md) for the remaining checks and [roadmap](ROADMAP.md) for planned work.
 
